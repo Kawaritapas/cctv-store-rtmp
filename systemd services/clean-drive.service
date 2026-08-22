@@ -1,0 +1,11 @@
+[Unit]
+Description=CCTV Google Drive 10-Day Cleanup
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/scripts
+
+ExecStart=/bin/bash -lc 'source /home/ubuntu/.bash_profile && exec /usr/bin/node /home/ubuntu/scripts/cleanup-drive.js'

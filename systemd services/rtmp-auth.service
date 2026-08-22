@@ -1,0 +1,12 @@
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/scripts
+
+ExecStart=/bin/bash -lc 'source /home/ubuntu/.bash_profile && exec /usr/bin/node /home/ubuntu/scripts/auth.js'
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

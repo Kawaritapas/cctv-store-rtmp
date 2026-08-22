@@ -1,0 +1,23 @@
+[Unit]
+Description=CCTV RTMP Recorder
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Restart=always
+RestartSec=5
+
+ExecStart=/usr/bin/ffmpeg \
+    -i rtmp://127.0.0.1:1935/live/cam1 \
+    -map 0 \
+    -c copy \
+    -f segment \
+    -segment_time 300 \
+    -reset_timestamps 1 \
+    -strftime 1 \
+    /home/ubuntu/cctv-tmp/cctv_%%Y-%%m-%%d_%%H-%%M-%%S.mp4
+
+[Install]
+WantedBy=multi-user.target
